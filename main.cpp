@@ -11,13 +11,6 @@ void digit_product() {
     (void)product;
 }
 
-void binomial_small() {
-    int n = 6, k = 2;
-    int result = 1;
-    for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
-    (void)result;
-}
-
 void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
@@ -32,19 +25,16 @@ void factorial_sum() {
 }
 
 extern "C" int amber_harbor();
-extern "C" void gentle_lantern();
-extern "C" void lucid_prism();
-extern "C" void swift_hollow();
-extern "C" void eager_canyon();
+extern "C" void noble_hollow();
+extern "C" void placid_delta();
+extern "C" void misty_willow();
 
 int main() {
     digit_product();
-    binomial_small();
     shift_left();
     factorial_sum();
-    gentle_lantern();
-    lucid_prism();
-    swift_hollow();
-    eager_canyon();
+    noble_hollow();
+    placid_delta();
+    misty_willow();
     return amber_harbor();
 }
