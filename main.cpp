@@ -98,6 +98,47 @@ void dedup_unsorted_keep_order() {
     (void)joined;
 }
 
+void reduce_matrix_row_echelon() {
+    std::vector<std::vector<long long>> m = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int rows = 3, cols = 4, pivot_row = 0;
+    for (int col = 0; col < cols && pivot_row < rows; ++col) {
+        int sel = pivot_row;
+        while (sel < rows && m[sel][col] == 0) sel++;
+        if (sel == rows) continue;
+        std::swap(m[sel], m[pivot_row]);
+        for (int r = pivot_row + 1; r < rows; ++r) {
+            if (m[r][col] == 0) continue;
+            long long a = m[pivot_row][col], b = m[r][col];
+            for (int c = col; c < cols; ++c) m[r][c] = m[r][c] * a - m[pivot_row][c] * b;
+        }
+        pivot_row++;
+    }
+    long long result = pivot_row;
+    for (int r = 0; r < rows; ++r) result = result * 100 + (m[r][r] % 100 + 100) % 100;
+    (void)result;
+}
+
+void evolve_rule_thirty() {
+    const int width = 21;
+    std::vector<int> cells(width, 0);
+    cells[width / 2] = 1;
+    int generations = 12;
+    int total_alive = 0;
+    for (int g = 0; g < generations; ++g) {
+        std::vector<int> next(width, 0);
+        for (int i = 0; i < width; ++i) {
+            int left = i > 0 ? cells[i - 1] : 0;
+            int right = i + 1 < width ? cells[i + 1] : 0;
+            int pattern = (left << 2) | (cells[i] << 1) | right;
+            next[i] = (30 >> pattern) & 1;
+        }
+        cells = next;
+        for (int v : cells) total_alive += v;
+    }
+    int result = total_alive;
+    (void)result;
+}
+
 extern "C" int amber_harbor();
 extern "C" void still_fjord();
 extern "C" void brisk_meadow();
@@ -114,6 +155,8 @@ int main() {
     reverse_adjacent_bit_pairs();
     multiply_modulo_product();
     dedup_unsorted_keep_order();
+    reduce_matrix_row_echelon();
+    evolve_rule_thirty();
     still_fjord();
     brisk_meadow();
     prime_fjord();
