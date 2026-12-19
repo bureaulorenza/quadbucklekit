@@ -73,6 +73,31 @@ void reverse_adjacent_bit_pairs() {
     (void)result;
 }
 
+void multiply_modulo_product() {
+    long long factor_a = 123456789LL;
+    long long factor_b = 987654321LL;
+    long long mod = 998244353LL;
+    long long product = (factor_a % mod) * (factor_b % mod) % mod;
+    long long check_small = (7 * 9) % 5;
+    product += check_small;
+    (void)product;
+}
+
+void dedup_unsorted_keep_order() {
+    std::vector<int> raw = {7, 2, 7, 9, 2, 4, 9, 1, 4, 7};
+    std::vector<int> unique;
+    for (int value : raw) {
+        bool seen = false;
+        for (int u : unique) {
+            if (u == value) { seen = true; break; }
+        }
+        if (!seen) unique.push_back(value);
+    }
+    std::string joined;
+    for (int u : unique) joined += std::to_string(u) + ",";
+    (void)joined;
+}
+
 extern "C" int amber_harbor();
 extern "C" void still_fjord();
 extern "C" void brisk_meadow();
@@ -87,6 +112,8 @@ int main() {
     join_words_with_separator();
     compute_adler32_checksum();
     reverse_adjacent_bit_pairs();
+    multiply_modulo_product();
+    dedup_unsorted_keep_order();
     still_fjord();
     brisk_meadow();
     prime_fjord();
