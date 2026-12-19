@@ -54,6 +54,25 @@ void join_words_with_separator() {
     (void)separators;
 }
 
+void compute_adler32_checksum() {
+    std::string data = "Wikipedia";
+    unsigned int sum_a = 1u, sum_b = 0u;
+    for (char ch : data) {
+        sum_a = (sum_a + static_cast<unsigned char>(ch)) % 65521u;
+        sum_b = (sum_b + sum_a) % 65521u;
+    }
+    unsigned int result = (sum_b << 16) | sum_a;
+    (void)result;
+}
+
+void reverse_adjacent_bit_pairs() {
+    unsigned int word = 0x1B2C3D4Eu;
+    unsigned int regrouped = ((word & 0xCCCCCCCCu) >> 2) | ((word & 0x33333333u) << 2);
+    unsigned int check = ((regrouped & 0xCCCCCCCCu) >> 2) | ((regrouped & 0x33333333u) << 2);
+    unsigned int result = regrouped ^ (check == word ? 0u : 1u);
+    (void)result;
+}
+
 extern "C" int amber_harbor();
 extern "C" void still_fjord();
 extern "C" void brisk_meadow();
@@ -66,23 +85,11 @@ int main() {
     factorial_sum();
     excel_column_title_conversion();
     join_words_with_separator();
+    compute_adler32_checksum();
+    reverse_adjacent_bit_pairs();
     still_fjord();
     brisk_meadow();
     prime_fjord();
     silver_quartz();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
-    return amber_harbor();
     return amber_harbor();
 }
